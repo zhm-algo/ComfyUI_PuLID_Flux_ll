@@ -171,7 +171,7 @@ class PulidFluxInsightFaceLoader:
     def INPUT_TYPES(s):
         return {
             "required": {
-                "provider": (["CPU", "CUDA", "ROCM"], ),
+                "provider": (["CPU", "CUDA", "ROCM", "XPU"], ),
             },
         }
 
@@ -829,7 +829,7 @@ class PulidFluxFaceNetLoader:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "provider": (["CPU", "CUDA"],),
+                "provider": (["CPU", "CUDA", "XPU"],),
             }
         }
 
@@ -843,6 +843,8 @@ class PulidFluxFaceNetLoader:
             device = torch.device("cpu")
         elif provider in ["CUDA"]:
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        elif provider in ["XPU"]:
+            device = torch.device("xpu")
         else:
             device = torch.device("cpu")
         
